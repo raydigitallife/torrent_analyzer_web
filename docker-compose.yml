@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  torrent-parser-web:
+    build: .
+    container_name: web_torrent_app
+    ports:
+      # 你可以在這裡修改對外的 Port，例如將 5000 改為 8080
+      - "8080:8080"
+    environment:
+      # 告知 Python 程式要在哪個 Port 啟動（需與上方 ports 的右側一致）
+      - PORT=8080
+    restart: always
+    # 為了處理 tempfile，給予適當的寫入權限
+    tmpfs: /tmp
